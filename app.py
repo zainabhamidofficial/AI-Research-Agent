@@ -25,6 +25,9 @@ h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif !important; }
 [class*="st-key-history_"] button p { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 [class*="st-key-row_"] { flex-wrap:nowrap; gap:.2rem; }
 [class*="st-key-row_"] > div:first-child { flex:1; min-width:0; }
+[data-testid="stPopoverBody"] { background:#22272B; }
+[data-testid="stPopoverBody"] :is(button, button *, label, label *) { color:#F3F6F5 !important; }
+[data-testid="stPopoverBody"] button:disabled { opacity:.45; }
 </style>
 <div class="hero">
   <h1>AI Research Agent</h1>
