@@ -1,0 +1,4 @@
+crewai[google-genai]==1.15.52
+streamlit==1.68.0
+ddgs==9.16.1
+pysqlite3-binary; sys_platform == "linux"
