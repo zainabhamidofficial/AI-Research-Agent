@@ -44,10 +44,13 @@ st.pills(
 )
 topic = st.text_input("Research topic", key="topic", max_chars=200,
                       placeholder="e.g. How dark mode affects readability")
-depth = st.segmented_control("Report length", ["Quick", "Standard", "Deep"], default="Standard")
+with st.sidebar:
+    st.header("Report settings")
+    depth = st.segmented_control("Report length", ["Quick", "Standard", "Deep"], default="Standard")
+    write_clicked = st.button("Write my report", type="primary", width="stretch")
 limit, words = {"Quick": (6, 400), "Standard": (10, 800), "Deep": (16, 1400)}[depth or "Standard"]
 
-if st.button("Write my report", type="primary", width="stretch"):
+if write_clicked:
     api_key = get_api_key()
     if not topic.strip():
         st.warning("Enter a topic first.")
