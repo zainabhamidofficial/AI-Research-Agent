@@ -16,6 +16,13 @@ h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif !important; }
 .hero p { color:#FFFFFF; margin:.7rem 0 0; font-size:1.05rem; }
 .stButton button, .stDownloadButton button { font-weight:700; min-height:3rem; }
 .stTextInput input { font-size:1.05rem; }
+[class*="st-key-history_"] button { justify-content:flex-start; min-height:2.4rem;
+  padding:0 .7rem; font-weight:400; border:0; background:transparent; }
+[class*="st-key-history_"] button:hover { background:#30363B; }
+[class*="st-key-history_"] button::before { content:""; flex:none; width:7px; height:7px;
+  border:1.5px solid #9AA4AB; border-radius:50%; margin-right:.7rem; }
+[class*="st-key-history_"] button div { min-width:0; justify-content:flex-start; }
+[class*="st-key-history_"] button p { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 </style>
 <div class="hero">
   <h1>AI Research Agent</h1>
@@ -48,7 +55,7 @@ topic = st.text_input("Research topic", key="topic", max_chars=200,
                       placeholder="e.g. How dark mode affects readability")
 with st.sidebar:
     st.header("Report settings")
-    depth = st.segmented_control("Report length", ["Quick", "Standard", "Deep"], default="Standard")
+    depth = st.segmented_control("Efforts", ["Quick", "Standard", "Deep"], default="Standard")
 limit, words = {"Quick": (6, 400), "Standard": (10, 800), "Deep": (16, 1400)}[depth or "Standard"]
 
 if st.button("Write my report", type="primary", width="stretch"):
@@ -82,7 +89,7 @@ def open_report(index):
 
 # Drawn after generation so a new report shows up immediately.
 with st.sidebar:
-    st.header("History")
+    st.header("Chats History")
     if not st.session_state.history:
         st.caption("Your reports will appear here.")
     for index in reversed(range(len(st.session_state.history))):
@@ -90,6 +97,8 @@ with st.sidebar:
                   on_click=open_report, args=(index,), width="stretch")
 
 if "current" in st.session_state:
+    st.markdown(f"<style>.st-key-history_{st.session_state.current} button "
+                "{ background:#30363B !important; }</style>", unsafe_allow_html=True)
     saved_topic, report, model, sources = st.session_state.history[st.session_state.current]
     references = "\n".join(f"{i}. [{s['title']}]({s['url']})" for i, s in enumerate(sources, 1))
     st.caption(f"Written by {model}. AI makes mistakes, so check important claims.")
